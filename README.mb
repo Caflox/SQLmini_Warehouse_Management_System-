@@ -1,0 +1,94 @@
+#  Warehouse Management System (Python + PostgreSQL)
+
+##  Overview
+The **Warehouse Management System** is a modular Python application that provides complete CRUD functionality for managing suppliers, products, and warehouses using a PostgreSQL database.  
+It supports dynamic capacity control, duplication prevention, and relational integrity through a join table.
+
+---
+
+## ⚙️ Features
+- **Supplier Management** – create, list, and delete suppliers  
+- **Product Management** – create, list, and delete products linked to suppliers  
+- **Warehouse Management** – manage warehouses with defined storage capacity  
+- **Product–Warehouse Mapping** – assign products to warehouses with:
+  - automatic capacity validation  
+  - duplicate prevention  
+- **Safe Exit Routine** – ensures database connection is properly closed on exit  
+
+---
+
+##  Project Structure
+warehouse_project/
+│
+├── .gitignore
+├── main.py
+├── src/
+│ ├── handler.py # Database connection and SQL operations
+│ ├── logic.py # Business logic layer
+│ ├── main_functions.py # Console-level functions and menu actions
+│ └── config/
+│ ├── cfg.py # Table creation and constants
+│ └── connection.py # Database credentials (ignored by git)
+
+
+---
+
+## Database Schema
+### **supplier**
+| Column        | Type        | Description             |
+|----------------|-------------|-------------------------|
+| supplier_id    | SERIAL PK   | Unique supplier ID      |
+| name           | VARCHAR(100)| Supplier name           |
+| country        | VARCHAR(100)| Country of origin       |
+
+### **product**
+| Column        | Type        | Description             |
+|----------------|-------------|-------------------------|
+| product_id     | SERIAL PK   | Unique product ID       |
+| name           | VARCHAR(100)| Product name            |
+| category       | VARCHAR(100)| Product category        |
+| unit_price     | INT         | Unit price              |
+| supplier_id    | INT FK      | Linked supplier ID      |
+
+### **warehouse**
+| Column        | Type        | Description             |
+|----------------|-------------|-------------------------|
+| warehouse_id   | SERIAL PK   | Unique warehouse ID     |
+| name           | VARCHAR(100)| Warehouse name          |
+| capacity       | INT         | Maximum number of products |
+
+### **product_warehouse**
+| Column        | Type        | Description             |
+|----------------|-------------|-------------------------|
+| unique_id      | SERIAL PK   | Record ID               |
+| product_id     | INT FK      | Linked product          |
+| warehouse_id   | INT FK      | Linked warehouse        |
+| UNIQUE (product_id, warehouse_id) | Prevents duplicates |
+
+---
+
+## ▶️ Run Instructions
+1. Configure your PostgreSQL connection in: 
+
+Example:
+```python
+conn_info = {
+    "HOST": "localhost",
+    "DATABASE": "Warehouse",
+    "USER": "postgres",
+    "PASSWORD": "your_password"
+}
+============================================================
+Technologies Used:
+
+Python 3
+
+PostgreSQL
+
+psycopg2
+
+Object-Oriented Programming (OOP)
+
+Modular and layered architecture
+
+

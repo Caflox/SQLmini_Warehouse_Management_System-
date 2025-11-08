@@ -1,0 +1,15 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE and system 
+.vscode/
+.idea/
+.DS_Store
+
+# local config
+.env
+*.log
+
+# sensitive info
+src/config/connection.py
